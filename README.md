@@ -1,20 +1,52 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# CreateJianLi — 在线简历编辑器
 
-# Run and deploy your AI Studio app
+一款纯前端的在线简历编辑工具，支持**实时编辑、双模板切换、多主题配色、JSON 备份与 PDF 导出**。
 
-This contains everything you need to run your app locally.
+## 功能
 
-View your app in AI Studio: https://ai.studio/apps/drive/1pkqQK419mzU7Q_IWeGnDkI9U8erkuwQD
+- ✏️ **实时编辑**：个人信息、教育经历、技能标签、证书、项目经历，所见即所得
+- 🎨 **双模板**：现代侧边栏风格 / 经典简约风格
+- 🌈 **五色主题**：蓝 / 绿 / 紫 / 灰 / 玫红，一键切换
+- 💾 **数据备份**：JSON 格式导出/导入，跨设备迁移
+- 🖨️ **PDF 导出**：浏览器打印（含专用打印样式，`@media print`）
+- ↔️ **项目排序**：上移/下移调整项目经历顺序
+- 📱 **响应式设计**：桌面端 + 移动端兼容
 
-## Run Locally
+## 技术栈
 
-**Prerequisites:**  Node.js
+- React 19 + TypeScript
+- Vite 6 构建
+- `lucide-react` 图标
+- 纯 CSS 内联样式（无 Tailwind/UI 库依赖）
+- 数据存储在浏览器 `localStorage`，无后端无数据库
 
+## 快速开始
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev
+```
+
+## 使用指南
+
+打开页面后直接编辑占位内容，右上角工具栏：
+
+| 按钮 | 功能 |
+|------|------|
+| ✏️ 铅笔 | 进入/退出编辑模式 |
+| 📥 下载 | 导出 PDF（浏览器打印） |
+| 💾 保存 | 导出/导入 JSON 备份 |
+| 📐 Layout / JSON | 切换简历模板风格 |
+| 🎨 色块 | 切换主题色（蓝/绿/紫/灰/玫红） |
+| ⬆️⬇️ | 调整项目经历显示顺序 |
+
+## 项目结构
+
+```
+CreateJianLi/
+├── index.tsx          # 主组件（编辑状态、模板切换、全部 UI 逻辑）
+├── index.html         # 入口 HTML
+├── package.json       # 依赖配置
+├── vite.config.ts     # Vite 构建配置
+└── tsconfig.json      # TypeScript 配置
+```
